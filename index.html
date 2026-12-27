@@ -41,6 +41,7 @@ button{font:inherit;cursor:pointer}
 h1{font-size:clamp(50px,8vw,92px);text-shadow:0 2px 18px #000}
 .hero .sub{display:inline-block;background:var(--red);font-weight:700;font-size:clamp(18px,2.3vw,23px);padding:5px 16px;margin-top:14px}
 .hero .ded{font-size:clamp(19px,2.2vw,23px);line-height:1.45;margin:20px 0 26px;text-shadow:0 1px 10px #000}
+.hero .dl{font-weight:700;font-size:19px;margin:-8px 0 18px;text-shadow:0 1px 10px #000}
 @media(max-width:760px){
  .hero .pic{bottom:auto;height:104vw;background-size:auto 100%;background-position:left -8vw top 0}
  .hero .in{min-height:0;justify-content:flex-end;padding-top:78vw;padding-bottom:36px}
@@ -54,6 +55,7 @@ h1{font-size:clamp(50px,8vw,92px);text-shadow:0 2px 18px #000}
       <h1>טורניר הגיבורים</h1>
       <p class="sub">טורניר כדורסל לישיבות ולתיכונים דתיים</p>
       <p class="ded">לזכר הנופלים במלחמת חרבות ברזל מתלמידי הישיבות המשתתפות</p>
+      <p class="dl">ההרשמה פתוחה עד יום רביעי, כ' בטבת (30.12)</p>
       <button class="cta" type="button" data-go="reg">להרשמת בית הספר</button>
     </div>
   </div>
@@ -120,6 +122,7 @@ h1{font-size:clamp(50px,8vw,92px);text-shadow:0 2px 18px #000}
 .reg{background:#fff;color:#1b1516;color-scheme:light;padding-block:54px}
 .reg .in{max-width:800px}
 .reg .lead{margin-top:10px;color:#544a4b}
+.last{margin-top:14px;font-weight:700;font-size:19px;color:#a30000}
 fieldset{border:0;margin:0;padding:26px 0;border-top:1px solid #ddd3d1}
 form>fieldset:first-of-type{margin-top:22px}
 legend{float:right;width:100%;font-weight:700;font-size:20px;line-height:1.35;padding:0;margin-bottom:12px}
@@ -127,7 +130,6 @@ legend+*{clear:both}
 .hint{color:#5d5253;font-size:16px;margin-bottom:12px}
 .terms{padding-right:20px;margin-bottom:16px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.row.three{grid-template-columns:1.2fr 1fr 1fr}
 label.f{display:block;font-weight:600;font-size:16px}
 .f input,textarea{display:block;width:100%;margin-top:5px;font:inherit;font-weight:400;font-size:17px;color:#1b1516;background:#fff;border:1.5px solid #8d8081;border-radius:4px;padding:10px 12px;min-height:48px}
 textarea{min-height:96px;resize:vertical}
@@ -141,7 +143,7 @@ textarea{min-height:96px;resize:vertical}
 .dates small{display:block;font-size:15px}
 .dates b{font-size:18px}
 .dates .none{grid-column:1/-1}
-.other{margin-top:18px}.other textarea{min-height:76px}
+.other,.one{margin-top:18px}.one{max-width:380px}.other textarea{min-height:76px}
 .err{color:#a30000;font-weight:600;font-size:16px;margin-top:10px}
 [aria-invalid=true]{border-color:#a30000!important;box-shadow:0 0 0 1px #a30000}
 .box{border-radius:4px;padding:16px 18px;margin-top:18px;background:#fbe9e4;color:#6e0b0b}
@@ -153,12 +155,13 @@ textarea{min-height:96px;resize:vertical}
 .sum div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:16px;padding:11px 0;border-top:1px solid #ddd3d1}
 .sum dt{color:#5d5253}.sum dd{font-weight:600;white-space:pre-line;overflow-wrap:anywhere}
 .btns{display:flex;flex-wrap:wrap;gap:0 10px}
-@media(max-width:600px){.row,.row.three{grid-template-columns:minmax(0,1fr)}.dates{grid-template-columns:1fr 1fr}.dates label{padding:8px 12px}.send .cta{width:100%}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}.dates{grid-template-columns:1fr 1fr}.dates label{padding:8px 12px}.send .cta{width:100%}}
 </style>
 <main class="reg" id="reg"><div class="in">
   <div id="formView">
     <h2>טופס הרשמה לבית הספר</h2>
     <p class="lead">ימלא את הטופס נציג אחד מטעם בית הספר. התשובות יסייעו לנו להבין את מידת המוכנות ולתכנן את הטורניר.</p>
+    <p class="last">המועד האחרון להרשמה: יום רביעי, כ' בטבת (30.12)</p>
     <div class="box" id="preview" hidden>תצוגה מקדימה: הטופס עדיין לא מחובר לגיליון התשובות, ולכן תשובות שיישלחו מכאן לא ייקלטו.</div>
     <form id="form" novalidate>
       <fieldset data-q="school"><legend>בית הספר</legend>
@@ -179,11 +182,16 @@ textarea{min-height:96px;resize:vertical}
         </ul>
         <div class="opts"><label><input type="radio" name="commit" value="כן">כן, מתחייבים</label><label><input type="radio" name="commit" value="לא">לא</label></div></fieldset>
 
+      <fieldset data-q="approval" data-in><legend>האם מנהל בית הספר אישר את ההשתתפות ואת העלות?</legend>
+        <div class="opts"><label><input type="radio" name="approval" value="כן">כן, אישר</label><label><input type="radio" name="approval" value="בתהליך">בתהליך אישור</label><label><input type="radio" name="approval" value="עדיין לא">עדיין לא</label></div>
+        <label class="f one">שם המנהל<input id="principal" name="principal" maxlength="80" autocomplete="off"></label></fieldset>
+
       <fieldset data-q="contact"><legend>מי איש הקשר לטובת הארגון?</legend>
-        <div class="row three">
+        <div class="row">
           <label class="f">שם מלא<input id="cname" name="cname" maxlength="80" autocomplete="name"></label>
           <label class="f">תפקיד<input id="crole" name="crole" maxlength="80" autocomplete="organization-title"></label>
           <label class="f">מספר טלפון<input id="cphone" name="cphone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" dir="ltr" style="text-align:right"></label>
+          <label class="f">מייל, לשליחת תקנון ומסמכים<input id="cmail" name="cmail" type="email" inputmode="email" maxlength="120" autocomplete="email" dir="ltr" style="text-align:right"></label>
         </div></fieldset>
 
       <fieldset data-q="gym" data-in><legend>האם יש לבית הספר אולם ספורט שיכול לארח משחקי כדורסל, עם יציע לקהל?</legend>
@@ -191,6 +199,15 @@ textarea{min-height:96px;resize:vertical}
 
       <fieldset data-q="cityGym" data-in data-nogym><legend>האם יש בעיר שלכם אולם כזה, שיש לכם אפשרות לקבל אותו?</legend>
         <div class="opts"><label><input type="radio" name="cityGym" value="כן">כן</label><label><input type="radio" name="cityGym" value="לא">לא</label><label><input type="radio" name="cityGym" value="צריך לברר">צריך לברר</label></div></fieldset>
+
+      <fieldset data-q="hall" data-in data-hall><legend>פרטי האולם</legend>
+        <p class="hint">אפשר להשאיר ריק פרט שעדיין לא ידוע.</p>
+        <div class="row">
+          <label class="f">מספר מגרשים<input id="courts" name="courts" inputmode="numeric" maxlength="40"></label>
+          <label class="f">מספר מקומות ביציע<input id="seats" name="seats" inputmode="numeric" maxlength="40"></label>
+          <label class="f">ימים ושעות שבהם האולם פנוי<input id="hours" name="hours" maxlength="300"></label>
+          <label class="f">עלות השימוש באולם<input id="hallCost" name="hallCost" maxlength="120"></label>
+        </div></fieldset>
 
       <fieldset data-q="committee" data-in><legend>האם תרצה להיות חלק מהוועדה המארגנת?</legend>
         <div class="opts"><label><input type="radio" name="committee" value="כן, בצד הלוגיסטי">כן, בצד הלוגיסטי</label><label><input type="radio" name="committee" value="כן, בתוכן החינוכי">כן, בתוכן החינוכי</label><label><input type="radio" name="committee" value="כן, בשניהם">כן, בשניהם</label><label><input type="radio" name="committee" value="לא">לא</label></div></fieldset>
@@ -246,7 +263,7 @@ var ENDPOINT = "https://script.google.com/macros/s/AKfycbzz-W7UVFOoHKT4A9NZlQPc-
 const $ = id => document.getElementById(id), form = $("form"), KEY = "giborim-reg-v1";
 const DATES = [["ז'","יום ראשון, 14.2"],["י\"א","יום חמישי, 18.2"],["י\"ד","יום ראשון, 21.2"],["י\"ח","יום חמישי, 25.2"],["כ\"א","יום ראשון, 28.2"],["כ\"ד","יום רביעי, 3.3"],["כ\"ה","יום חמישי, 4.3"],["כ\"ח","יום ראשון, 7.3"],["כ\"ט","יום שני, 8.3"]];
 const NONE = "אף תאריך לא מתאים";
-const LABELS = {school:"בית הספר",city:"עיר או יישוב",interested:"מעוניינים להשתתף",commit:"התחייבות לכללים",cname:"איש קשר",crole:"תפקיד",cphone:"טלפון",gym:"אולם עם יציע בבית הספר",cityGym:"אולם זמין בעיר",committee:"חברות בוועדה המארגנת",dates:"תאריכים מתאימים",otherDates:"תאריכים נוספים שהוצעו",fallen:"שמות להנצחה",notes:"הערות"};
+const LABELS = {school:"בית הספר",city:"עיר או יישוב",interested:"מעוניינים להשתתף",commit:"התחייבות לכללים",approval:"אישור המנהל",principal:"שם המנהל",cname:"איש קשר",crole:"תפקיד",cphone:"טלפון",cmail:"מייל",gym:"אולם עם יציע בבית הספר",cityGym:"אולם זמין בעיר",courts:"מספר מגרשים",seats:"מקומות ביציע",hours:"מתי האולם פנוי",hallCost:"עלות האולם",committee:"חברות בוועדה המארגנת",dates:"תאריכים מתאימים",otherDates:"תאריכים נוספים שהוצעו",fallen:"שמות להנצחה",notes:"הערות"};
 const esc = s => s.replace(/"/g,"&quot;");
 $("dates").innerHTML = DATES.map(([h,g]) => `<label><input type="checkbox" name="dates" value="${esc(h)}"><span><b>${h}</b><small>${g}</small></span></label>`).join("") + `<label class="none"><input type="checkbox" name="dates" value="${NONE}">${NONE}</label>`;
 
@@ -262,16 +279,17 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } c
 const val = n => { const c = form.querySelector(`[name="${n}"]:checked`); return c ? c.value : ""; };
 function read() {
   const d = {};
-  for (const n of ["school","city","cname","crole","cphone","otherDates","fallen","notes"]) d[n] = form.elements[n].value.trim();
-  for (const n of ["interested","commit","gym","cityGym","committee"]) d[n] = val(n);
+  for (const n of ["school","city","cname","crole","cphone","cmail","principal","courts","seats","hours","hallCost","otherDates","fallen","notes"]) d[n] = form.elements[n].value.trim();
+  for (const n of ["interested","commit","approval","gym","cityGym","committee"]) d[n] = val(n);
   d.dates = [...form.querySelectorAll("[name=dates]:checked")].map(e => e.value);
   return d;
 }
 /* רק מה שרלוונטי לתשובות שניתנו */
 function clean(d) {
   d = {...d};
-  if (d.interested !== "כן") { for (const n of ["commit","gym","cityGym","committee","otherDates","fallen"]) d[n] = ""; d.dates = []; }
+  if (d.interested !== "כן") { for (const n of ["commit","approval","principal","gym","cityGym","committee","otherDates","fallen"]) d[n] = ""; d.dates = []; }
   if (d.gym !== "לא") d.cityGym = "";
+  if (d.gym !== "כן" && d.cityGym !== "כן") for (const n of ["courts","seats","hours","hallCost"]) d[n] = "";
   return d;
 }
 function fill(d) {
@@ -283,8 +301,8 @@ function fill(d) {
   toggle();
 }
 function toggle() {
-  const no = val("interested") === "לא", gymNo = val("gym") === "לא";
-  form.querySelectorAll("[data-in]").forEach(f => f.hidden = no || ("nogym" in f.dataset && !gymNo));
+  const no = val("interested") === "לא", gymNo = val("gym") === "לא", hall = val("gym") === "כן" || (gymNo && val("cityGym") === "כן");
+  form.querySelectorAll("[data-in]").forEach(f => f.hidden = no || ("nogym" in f.dataset && !gymNo) || ("hall" in f.dataset && !hall));
 }
 function clearErr(f) { f.querySelector(".err")?.remove(); f.querySelectorAll("[aria-invalid]").forEach(e => e.removeAttribute("aria-invalid")); }
 function setErr(q, msg, bad) {
@@ -301,9 +319,11 @@ function check(d) {
   if (!d.interested) bad.push(setErr("interested","נא לבחור תשובה."));
   const on = d.interested !== "לא";
   if (on && !d.commit) bad.push(setErr("commit","נא לבחור תשובה."));
-  m = miss(["cname","crole","cphone"]);
-  if (m.length) bad.push(setErr("contact","נא למלא שם מלא, תפקיד ומספר טלפון.",m));
+  if (on && !(d.approval && d.principal)) bad.push(d.approval ? setErr("approval","נא למלא את שם המנהל.",["principal"]) : setErr("approval","נא לבחור תשובה ולמלא את שם המנהל."));
+  m = miss(["cname","crole","cphone"].concat(on ? ["cmail"] : []));
+  if (m.length) bad.push(setErr("contact","נא למלא את כל פרטי איש הקשר.",m));
   else if (!/^(0\d{8,9}|972\d{8,9})$/.test(d.cphone.replace(/\D/g,""))) bad.push(setErr("contact","מספר הטלפון לא נראה תקין. נא לבדוק אותו.",["cphone"]));
+  else if (d.cmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.cmail)) bad.push(setErr("contact","כתובת המייל לא נראית תקינה. נא לבדוק אותה.",["cmail"]));
   if (on) {
     if (!d.gym) bad.push(setErr("gym","נא לבחור תשובה."));
     if (d.gym === "לא" && !d.cityGym) bad.push(setErr("cityGym","נא לבחור תשובה."));
