@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="description" content="הזמנה והרשמה לטורניר כדורסל לישיבות ולתיכונים דתיים, לזכר נופלי הישיבות המשתתפות.">
+<meta name="description" content="הזמנה והרשמה לטורניר כדורסל לישיבות ולתיכונים דתיים, לזכר הנופלים במלחמת חרבות ברזל מתלמידי הישיבות המשתתפות.">
 <meta property="og:title" content="טורניר הגיבורים - הרשמה">
-<meta property="og:description" content="טורניר כדורסל לישיבות ולתיכונים דתיים, לזכר נופלי הישיבות המשתתפות">
+<meta property="og:description" content="טורניר כדורסל לישיבות ולתיכונים דתיים, לזכר הנופלים במלחמת חרבות ברזל מתלמידי הישיבות המשתתפות">
 <meta property="og:image" content="https://avi-shmilovitz.github.io/giborim-tournament/share.jpg">
 <meta property="og:url" content="https://avi-shmilovitz.github.io/giborim-tournament/">
 <title>טורניר הגיבורים - הרשמה</title>
@@ -53,7 +53,7 @@ h1{font-size:clamp(50px,8vw,92px);text-shadow:0 2px 18px #000}
     <div class="txt">
       <h1>טורניר הגיבורים</h1>
       <p class="sub">טורניר כדורסל לישיבות ולתיכונים דתיים</p>
-      <p class="ded">לזכר נופלי הישיבות המשתתפות<br>במלחמה האחרונה</p>
+      <p class="ded">לזכר הנופלים במלחמת חרבות ברזל מתלמידי הישיבות המשתתפות</p>
       <button class="cta" type="button" data-go="reg">להרשמת בית הספר</button>
     </div>
   </div>
@@ -141,6 +141,7 @@ textarea{min-height:96px;resize:vertical}
 .dates small{display:block;font-size:15px}
 .dates b{font-size:18px}
 .dates .none{grid-column:1/-1}
+.other{margin-top:18px}.other textarea{min-height:76px}
 .err{color:#a30000;font-weight:600;font-size:16px;margin-top:10px}
 [aria-invalid=true]{border-color:#a30000!important;box-shadow:0 0 0 1px #a30000}
 .box{border-radius:4px;padding:16px 18px;margin-top:18px;background:#fbe9e4;color:#6e0b0b}
@@ -196,7 +197,8 @@ textarea{min-height:96px;resize:vertical}
 
       <fieldset data-q="dates" data-in><legend>אילו מהתאריכים הבאים מתאימים לבית הספר שלך?</legend>
         <p class="hint">חודש אדר א' תשפ"ז. הטורניר נפרס על שלושה ימים, ולכן כדאי לסמן את כל התאריכים שמתאימים.</p>
-        <div class="opts dates" id="dates"></div></fieldset>
+        <div class="opts dates" id="dates"></div>
+        <label class="f other">התאריכים לא מתאימים? אפשר להציע תאריכים אחרים (לא חובה)<textarea id="otherDates" name="otherDates" maxlength="500" placeholder="למשל: ט' באדר א', או ימי שלישי אחר הצהריים"></textarea></label></fieldset>
 
       <fieldset data-q="fallen" data-in><legend>שמות נופלי הישיבה, להנצחה בטורניר (לא חובה)</legend>
         <p class="hint">השמות ייכללו ברשימה שתפורסם. נא לכתוב שם מלא, כל שם בשורה נפרדת.</p>
@@ -222,9 +224,16 @@ textarea{min-height:96px;resize:vertical}
 </div></main>
 
 <style>
-footer{background:var(--red);padding-block:30px;text-align:center;font-weight:700;font-size:19px}
+footer{background:var(--red);padding-block:30px;text-align:center}
+footer .who{font-size:27px;font-weight:800;font-stretch:80%;line-height:1.3}
+footer .ded2{margin-top:20px;padding-top:16px;border-top:1px solid #ffffff59}
 </style>
-<footer><div class="in">טורניר הגיבורים, לזכר נופלי הישיבות המשתתפות</div></footer>
+<footer><div class="in">
+  <p>לפרטים נוספים ושאלות</p>
+  <p class="who">אבי שמילוביץ</p>
+  <p>יו"ר ועד הורים, ישיבת פרחי אהרון קרית שמואל</p>
+  <p class="ded2">טורניר הגיבורים, לזכר הנופלים במלחמת חרבות ברזל מתלמידי הישיבות המשתתפות</p>
+</div></footer>
 
 <script>
 /* כתובת החיבור לגיליון. צריך למלא רק אם מאחסנים את הקובץ מחוץ ל-Google Apps Script. */
@@ -235,7 +244,7 @@ var ENDPOINT = "";
 const $ = id => document.getElementById(id), form = $("form"), KEY = "giborim-reg-v1";
 const DATES = [["ז'","יום ראשון, 14.2"],["י\"א","יום חמישי, 18.2"],["י\"ד","יום ראשון, 21.2"],["י\"ח","יום חמישי, 25.2"],["כ\"א","יום ראשון, 28.2"],["כ\"ד","יום רביעי, 3.3"],["כ\"ה","יום חמישי, 4.3"],["כ\"ח","יום ראשון, 7.3"],["כ\"ט","יום שני, 8.3"]];
 const NONE = "אף תאריך לא מתאים";
-const LABELS = {school:"בית הספר",city:"עיר או יישוב",interested:"מעוניינים להשתתף",commit:"התחייבות לכללים",cname:"איש קשר",crole:"תפקיד",cphone:"טלפון",gym:"אולם עם יציע בבית הספר",cityGym:"אולם זמין בעיר",committee:"חברות בוועדה המארגנת",dates:"תאריכים מתאימים",fallen:"שמות להנצחה",notes:"הערות"};
+const LABELS = {school:"בית הספר",city:"עיר או יישוב",interested:"מעוניינים להשתתף",commit:"התחייבות לכללים",cname:"איש קשר",crole:"תפקיד",cphone:"טלפון",gym:"אולם עם יציע בבית הספר",cityGym:"אולם זמין בעיר",committee:"חברות בוועדה המארגנת",dates:"תאריכים מתאימים",otherDates:"תאריכים נוספים שהוצעו",fallen:"שמות להנצחה",notes:"הערות"};
 const esc = s => s.replace(/"/g,"&quot;");
 $("dates").innerHTML = DATES.map(([h,g]) => `<label><input type="checkbox" name="dates" value="${esc(h)}"><span><b>${h}</b><small>${g}</small></span></label>`).join("") + `<label class="none"><input type="checkbox" name="dates" value="${NONE}">${NONE}</label>`;
 
@@ -251,7 +260,7 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } c
 const val = n => { const c = form.querySelector(`[name="${n}"]:checked`); return c ? c.value : ""; };
 function read() {
   const d = {};
-  for (const n of ["school","city","cname","crole","cphone","fallen","notes"]) d[n] = form.elements[n].value.trim();
+  for (const n of ["school","city","cname","crole","cphone","otherDates","fallen","notes"]) d[n] = form.elements[n].value.trim();
   for (const n of ["interested","commit","gym","cityGym","committee"]) d[n] = val(n);
   d.dates = [...form.querySelectorAll("[name=dates]:checked")].map(e => e.value);
   return d;
@@ -259,7 +268,7 @@ function read() {
 /* רק מה שרלוונטי לתשובות שניתנו */
 function clean(d) {
   d = {...d};
-  if (d.interested !== "כן") { for (const n of ["commit","gym","cityGym","committee","fallen"]) d[n] = ""; d.dates = []; }
+  if (d.interested !== "כן") { for (const n of ["commit","gym","cityGym","committee","otherDates","fallen"]) d[n] = ""; d.dates = []; }
   if (d.gym !== "לא") d.cityGym = "";
   return d;
 }
